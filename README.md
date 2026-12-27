@@ -1,8 +1,6 @@
 # Rover
 
-What it is:
 
-Photos:
 
 ## Folders
 - cad/ : STEP files, drawings

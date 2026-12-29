@@ -1,0 +1,991 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="rover">
+  <material name="aluminium">
+    <color rgba="0.78 0.79 0.82 1" />
+  </material>
+  <material name="steel">
+    <color rgba="0.33 0.35 0.38 1" />
+  </material>
+  <material name="printed">
+    <color rgba="0.95 0.5 0.1 1" />
+  </material>
+  <material name="tpu">
+    <color rgba="0.1 0.1 0.1 1" />
+  </material>
+  <material name="servo">
+    <color rgba="0.15 0.35 0.75 1" />
+  </material>
+  <material name="motor">
+    <color rgba="0.25 0.25 0.28 1" />
+  </material>
+  <link name="base_footprint" />
+  <link name="base_link">
+    <!-- materials: Al6063T5 5.247 kg, Al5052H32 0.967 kg, BearingSteel 0.916 kg, Steel 0.506 kg -->
+    <inertial>
+      <origin xyz="-0.00852 -0.002053 0.003314" rpy="0 0 0" />
+      <mass value="7.6361" />
+      <inertia ixx="0.240838" ixy="-0.000756232" ixz="0.0114204" iyy="0.277592" iyz="-6.01412e-06" izz="0.466023" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/base_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/base_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision>
+      <origin xyz="0.000125 -0.001963 -0.000002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7 0.44 0.16" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_rocker_link">
+    <!-- materials: Al5052H32 0.594 kg, Al6063T5 0.355 kg, BearingSteel 0.128 kg, Steel 0.028 kg, Al6061 0.002 kg -->
+    <inertial>
+      <origin xyz="0.049059 -0.027746 -0.117093" rpy="0 0 0" />
+      <mass value="1.1074" />
+      <inertia ixx="0.0166088" ixy="8.6249e-05" ixz="0.0153491" iyy="0.0567404" iyz="-0.000330916" izz="0.0404165" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/right_rocker_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/right_rocker_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/right_rocker_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_rocker_link">
+    <!-- materials: Al5052H32 0.594 kg, Al6063T5 0.355 kg, BearingSteel 0.128 kg, Steel 0.028 kg, Al6061 0.002 kg -->
+    <inertial>
+      <origin xyz="0.049059 0.027672 -0.117093" rpy="0 0 0" />
+      <mass value="1.1074" />
+      <inertia ixx="0.0166088" ixy="-8.6249e-05" ixz="0.0153491" iyy="0.0567404" iyz="0.000330916" izz="0.0404165" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/left_rocker_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/left_rocker_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/left_rocker_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_right_servo_link">
+    <!-- materials: Al5052H32 0.502 kg, ServoAssumed 0.300 kg, BearingSteel 0.061 kg, PETG 0.056 kg, Al6061 0.040 kg, Steel 0.002 kg -->
+    <inertial>
+      <origin xyz="0.04955 -0.00606 0.018882" rpy="0 0 0" />
+      <mass value="0.9598" />
+      <inertia ixx="0.00126672" ixy="-4.37715e-05" ixz="-0.000293662" iyy="0.00228832" iyz="-4.85096e-05" izz="0.00239811" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_servo_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_servo_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_servo_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_servo_link__servo.STL" />
+      </geometry>
+      <material name="servo" />
+    </visual>
+  </link>
+  <link name="front_left_servo_link">
+    <!-- materials: Al5052H32 0.502 kg, ServoAssumed 0.300 kg, BearingSteel 0.061 kg, PETG 0.056 kg, Al6061 0.040 kg, Steel 0.002 kg -->
+    <inertial>
+      <origin xyz="0.04955 0.00606 0.018882" rpy="0 0 0" />
+      <mass value="0.9598" />
+      <inertia ixx="0.00126672" ixy="4.37715e-05" ixz="-0.000293662" iyy="0.00228832" iyz="4.85096e-05" izz="0.00239811" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_servo_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_servo_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_servo_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_servo_link__servo.STL" />
+      </geometry>
+      <material name="servo" />
+    </visual>
+  </link>
+  <link name="front_right_steer_link">
+    <!-- materials: DCMotor 0.790 kg, Al5052H32 0.469 kg, Steel 0.322 kg, BearingSteel 0.135 kg, Al6061 0.031 kg, PETG 0.031 kg -->
+    <inertial>
+      <origin xyz="0.000001 0.084272 -0.116243" rpy="0 0 0" />
+      <mass value="1.7774" />
+      <inertia ixx="0.00998371" ixy="-1.16795e-07" ixz="1.0721e-07" iyy="0.00601509" iyz="-4.19418e-05" izz="0.00471036" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_steer_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_steer_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_steer_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="motor">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_steer_link__motor.STL" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/front_right_steer_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_left_steer_link">
+    <!-- materials: DCMotor 0.790 kg, Al5052H32 0.469 kg, Steel 0.322 kg, BearingSteel 0.135 kg, Al6061 0.031 kg, PETG 0.031 kg -->
+    <inertial>
+      <origin xyz="0.000001 -0.084272 -0.116243" rpy="0 0 0" />
+      <mass value="1.7774" />
+      <inertia ixx="0.00998371" ixy="1.16795e-07" ixz="1.0721e-07" iyy="0.00601509" iyz="4.19418e-05" izz="0.00471036" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_steer_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_steer_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_steer_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="motor">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_steer_link__motor.STL" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/front_left_steer_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="diff_bar_link">
+    <!-- materials: Al6061 0.322 kg, Steel 0.292 kg -->
+    <inertial>
+      <origin xyz="0 0 0.007779" rpy="0 0 0" />
+      <mass value="0.6135" />
+      <inertia ixx="0.00943118" ixy="4.08474e-13" ixz="-1.95855e-17" iyy="0.00013536" iyz="-2.44898e-16" izz="0.00937258" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/diff_bar_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/diff_bar_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+  </link>
+  <link name="diff_rod_right_link">
+    <!-- materials: Steel 0.169 kg -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1687" />
+      <inertia ixx="5.02623e-06" ixy="-5.41769e-13" ixz="-2.04698e-12" iyy="0.000362779" iyz="-2.73536e-13" izz="0.000362779" />
+    </inertial>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/diff_rod_right_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+  </link>
+  <link name="diff_rod_left_link">
+    <!-- materials: Steel 0.169 kg -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1687" />
+      <inertia ixx="5.02623e-06" ixy="5.41702e-13" ixz="-2.0471e-12" iyy="0.000362779" iyz="2.73641e-13" izz="0.000362779" />
+    </inertial>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/diff_rod_left_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+  </link>
+  <link name="right_bogie_link">
+    <!-- materials: Al5052H32 0.446 kg, Al6063T5 0.198 kg, BearingSteel 0.128 kg, Steel 0.006 kg -->
+    <inertial>
+      <origin xyz="0.001547 0.002029 -0.072048" rpy="0 0 0" />
+      <mass value="0.7784" />
+      <inertia ixx="0.00264781" ixy="-4.25692e-07" ixz="-0.000164728" iyy="0.0127585" iyz="1.99044e-05" izz="0.0102936" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/right_bogie_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/right_bogie_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/right_bogie_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_bogie_link">
+    <!-- materials: Al5052H32 0.446 kg, Al6063T5 0.198 kg, BearingSteel 0.128 kg, Steel 0.006 kg -->
+    <inertial>
+      <origin xyz="0.001547 -0.002029 -0.072048" rpy="0 0 0" />
+      <mass value="0.7784" />
+      <inertia ixx="0.00264781" ixy="4.25692e-07" ixz="-0.000164728" iyy="0.0127585" iyz="-1.99044e-05" izz="0.0102936" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/left_bogie_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/left_bogie_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/left_bogie_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="middle_right_servo_link">
+    <!-- materials: Al5052H32 0.502 kg, ServoAssumed 0.300 kg, PETG 0.056 kg, Al6061 0.040 kg, BearingSteel 0.031 kg, Steel 0.002 kg -->
+    <inertial>
+      <origin xyz="0.051114 -0.006252 0.020015" rpy="0 0 0" />
+      <mass value="0.9304" />
+      <inertia ixx="0.0012249" ixy="-5.28692e-05" ixz="-0.000239796" iyy="0.00217323" iyz="-5.5098e-05" izz="0.0023196" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_servo_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_servo_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_servo_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_servo_link__servo.STL" />
+      </geometry>
+      <material name="servo" />
+    </visual>
+  </link>
+  <link name="middle_left_servo_link">
+    <!-- materials: Al5052H32 0.502 kg, ServoAssumed 0.300 kg, PETG 0.056 kg, Al6061 0.040 kg, BearingSteel 0.031 kg, Steel 0.002 kg -->
+    <inertial>
+      <origin xyz="0.051114 0.006252 0.020015" rpy="0 0 0" />
+      <mass value="0.9304" />
+      <inertia ixx="0.0012249" ixy="5.28692e-05" ixz="-0.000239796" iyy="0.00217323" iyz="5.5098e-05" izz="0.0023196" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_servo_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_servo_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_servo_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_servo_link__servo.STL" />
+      </geometry>
+      <material name="servo" />
+    </visual>
+  </link>
+  <link name="middle_right_steer_link">
+    <!-- materials: DCMotor 0.790 kg, Al5052H32 0.469 kg, Steel 0.322 kg, BearingSteel 0.135 kg, Al6061 0.031 kg, PETG 0.031 kg -->
+    <inertial>
+      <origin xyz="0.000001 0.084272 -0.116243" rpy="0 0 0" />
+      <mass value="1.7774" />
+      <inertia ixx="0.00998371" ixy="-1.16795e-07" ixz="1.0721e-07" iyy="0.00601509" iyz="-4.19418e-05" izz="0.00471036" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_steer_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_steer_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_steer_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="motor">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_steer_link__motor.STL" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/middle_right_steer_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="middle_left_steer_link">
+    <!-- materials: DCMotor 0.790 kg, Al5052H32 0.469 kg, Steel 0.322 kg, BearingSteel 0.135 kg, Al6061 0.031 kg, PETG 0.031 kg -->
+    <inertial>
+      <origin xyz="0.000001 -0.084272 -0.116243" rpy="0 0 0" />
+      <mass value="1.7774" />
+      <inertia ixx="0.00998371" ixy="1.16795e-07" ixz="1.0721e-07" iyy="0.00601509" iyz="4.19418e-05" izz="0.00471036" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_steer_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_steer_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_steer_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="motor">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_steer_link__motor.STL" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/middle_left_steer_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_right_servo_link">
+    <!-- materials: Al5052H32 0.502 kg, ServoAssumed 0.300 kg, BearingSteel 0.061 kg, PETG 0.056 kg, Al6061 0.040 kg, Steel 0.002 kg -->
+    <inertial>
+      <origin xyz="0.04955 -0.00606 0.018882" rpy="0 0 0" />
+      <mass value="0.9598" />
+      <inertia ixx="0.00126672" ixy="-4.37715e-05" ixz="-0.000293662" iyy="0.00228832" iyz="-4.85096e-05" izz="0.00239811" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_servo_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_servo_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_servo_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_servo_link__servo.STL" />
+      </geometry>
+      <material name="servo" />
+    </visual>
+  </link>
+  <link name="rear_left_servo_link">
+    <!-- materials: Al5052H32 0.502 kg, ServoAssumed 0.300 kg, BearingSteel 0.061 kg, PETG 0.056 kg, Al6061 0.040 kg, Steel 0.002 kg -->
+    <inertial>
+      <origin xyz="0.04955 0.00606 0.018882" rpy="0 0 0" />
+      <mass value="0.9598" />
+      <inertia ixx="0.00126672" ixy="4.37715e-05" ixz="-0.000293662" iyy="0.00228832" iyz="4.85096e-05" izz="0.00239811" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_servo_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_servo_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_servo_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_servo_link__servo.STL" />
+      </geometry>
+      <material name="servo" />
+    </visual>
+  </link>
+  <link name="rear_right_steer_link">
+    <!-- materials: DCMotor 0.790 kg, Al5052H32 0.469 kg, Steel 0.322 kg, BearingSteel 0.135 kg, Al6061 0.031 kg, PETG 0.031 kg -->
+    <inertial>
+      <origin xyz="0.000001 0.084272 -0.116243" rpy="0 0 0" />
+      <mass value="1.7774" />
+      <inertia ixx="0.00998371" ixy="-1.16795e-07" ixz="1.0721e-07" iyy="0.00601509" iyz="-4.19418e-05" izz="0.00471036" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_steer_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_steer_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_steer_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="motor">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_steer_link__motor.STL" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/rear_right_steer_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_left_steer_link">
+    <!-- materials: DCMotor 0.790 kg, Al5052H32 0.469 kg, Steel 0.322 kg, BearingSteel 0.135 kg, Al6061 0.031 kg, PETG 0.031 kg -->
+    <inertial>
+      <origin xyz="0.000001 -0.084272 -0.116243" rpy="0 0 0" />
+      <mass value="1.7774" />
+      <inertia ixx="0.00998371" ixy="1.16795e-07" ixz="1.0721e-07" iyy="0.00601509" iyz="4.19418e-05" izz="0.00471036" />
+    </inertial>
+    <visual name="aluminium">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_steer_link__aluminium.STL" />
+      </geometry>
+      <material name="aluminium" />
+    </visual>
+    <visual name="steel">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_steer_link__steel.STL" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="printed">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_steer_link__printed.STL" />
+      </geometry>
+      <material name="printed" />
+    </visual>
+    <visual name="motor">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_steer_link__motor.STL" />
+      </geometry>
+      <material name="motor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/collision/rear_left_steer_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_right_wheel_link">
+    <!-- materials: TPU95A 1.091 kg -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.0912" />
+      <inertia ixx="0.00289895" ixy="7.50476e-18" ixz="6.12313e-17" iyy="0.00397926" iyz="-1.35368e-19" izz="0.00289895" />
+    </inertial>
+    <visual name="tpu">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_right_wheel_link__tpu.STL" />
+      </geometry>
+      <material name="tpu" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.081" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_left_wheel_link">
+    <!-- materials: TPU95A 1.091 kg -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.0912" />
+      <inertia ixx="0.00289895" ixy="-8.65459e-19" ixz="6.18804e-17" iyy="0.00397926" iyz="0" izz="0.00289895" />
+    </inertial>
+    <visual name="tpu">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/rear_left_wheel_link__tpu.STL" />
+      </geometry>
+      <material name="tpu" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.081" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="middle_right_wheel_link">
+    <!-- materials: TPU95A 1.091 kg -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.0912" />
+      <inertia ixx="0.00289895" ixy="-2.9878e-18" ixz="5.91217e-17" iyy="0.00397926" iyz="6.66884e-18" izz="0.00289895" />
+    </inertial>
+    <visual name="tpu">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_right_wheel_link__tpu.STL" />
+      </geometry>
+      <material name="tpu" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.081" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="middle_left_wheel_link">
+    <!-- materials: TPU95A 1.091 kg -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.0912" />
+      <inertia ixx="0.00289895" ixy="1.81746e-17" ixz="5.94462e-17" iyy="0.00397926" iyz="3.46184e-18" izz="0.00289895" />
+    </inertial>
+    <visual name="tpu">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/middle_left_wheel_link__tpu.STL" />
+      </geometry>
+      <material name="tpu" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.081" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_right_wheel_link">
+    <!-- materials: TPU95A 1.091 kg -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.0912" />
+      <inertia ixx="0.00289895" ixy="2.24762e-13" ixz="5.03048e-17" iyy="0.00397926" iyz="-7.62151e-19" izz="0.00289895" />
+    </inertial>
+    <visual name="tpu">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_right_wheel_link__tpu.STL" />
+      </geometry>
+      <material name="tpu" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.081" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_left_wheel_link">
+    <!-- materials: TPU95A 1.091 kg -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.0912" />
+      <inertia ixx="0.00289895" ixy="-2.24759e-13" ixz="5.03589e-17" iyy="0.00397926" iyz="-6.92368e-18" izz="0.00289895" />
+    </inertial>
+    <visual name="tpu">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/meshes/front_left_wheel_link__tpu.STL" />
+      </geometry>
+      <material name="tpu" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.081" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0.661683" rpy="0 0 0" />
+    <parent link="base_footprint" />
+    <child link="base_link" />
+  </joint>
+  <joint name="right_rocker_joint" type="revolute">
+    <origin xyz="0.020125 -0.241463 -0.000002" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="right_rocker_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5" upper="0.5" effort="100" velocity="1" />
+    <mimic joint="left_rocker_joint" multiplier="-1" offset="0" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="left_rocker_joint" type="revolute">
+    <origin xyz="0.020125 0.241537 -0.000002" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="left_rocker_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5" upper="0.5" effort="100" velocity="1" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="front_right_servo_joint" type="fixed">
+    <origin xyz="0.345564 0.0095 -0.393444" rpy="0 0 0" />
+    <parent link="right_rocker_link" />
+    <child link="front_right_servo_link" />
+  </joint>
+  <joint name="front_left_servo_joint" type="fixed">
+    <origin xyz="0.345564 -0.009574 -0.393444" rpy="0 0 0" />
+    <parent link="left_rocker_link" />
+    <child link="front_left_servo_link" />
+  </joint>
+  <joint name="front_right_steer_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="front_right_servo_link" />
+    <child link="front_right_steer_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="3" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="front_left_steer_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="front_left_servo_link" />
+    <child link="front_left_steer_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="3" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="diff_bar_joint" type="revolute">
+    <origin xyz="-0.109875 -0.001963 0.088998" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="diff_bar_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.25" upper="0.25" effort="50" velocity="1" />
+    <mimic joint="left_rocker_joint" multiplier="-0.456" offset="0" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="diff_rod_right_joint" type="fixed">
+    <origin xyz="-0.065 -0.004 0.111" rpy="0 0 0" />
+    <parent link="right_rocker_link" />
+    <child link="diff_rod_right_link" />
+  </joint>
+  <joint name="diff_rod_left_joint" type="fixed">
+    <origin xyz="-0.065 0.003926 0.111" rpy="0 0 0" />
+    <parent link="left_rocker_link" />
+    <child link="diff_rod_left_link" />
+  </joint>
+  <joint name="right_bogie_joint" type="revolute">
+    <origin xyz="-0.248814 -0.028 -0.197292" rpy="0 0 0" />
+    <parent link="right_rocker_link" />
+    <child link="right_bogie_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5" upper="0.5" effort="100" velocity="1" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="left_bogie_joint" type="revolute">
+    <origin xyz="-0.248814 0.027926 -0.197292" rpy="0 0 0" />
+    <parent link="left_rocker_link" />
+    <child link="left_bogie_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5" upper="0.5" effort="100" velocity="1" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="middle_right_servo_joint" type="fixed">
+    <origin xyz="0.134297 0.0411 -0.194988" rpy="0 0 0" />
+    <parent link="right_bogie_link" />
+    <child link="middle_right_servo_link" />
+  </joint>
+  <joint name="middle_left_servo_joint" type="fixed">
+    <origin xyz="0.134297 -0.0411 -0.194988" rpy="0 0 0" />
+    <parent link="left_bogie_link" />
+    <child link="middle_left_servo_link" />
+  </joint>
+  <joint name="middle_right_steer_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="middle_right_servo_link" />
+    <child link="middle_right_steer_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="3" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="middle_left_steer_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="middle_left_servo_link" />
+    <child link="middle_left_steer_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="3" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="rear_right_servo_joint" type="fixed">
+    <origin xyz="-0.239536 0.0411 -0.199372" rpy="0 0 0" />
+    <parent link="right_bogie_link" />
+    <child link="rear_right_servo_link" />
+  </joint>
+  <joint name="rear_left_servo_joint" type="fixed">
+    <origin xyz="-0.239536 -0.0411 -0.199372" rpy="0 0 0" />
+    <parent link="left_bogie_link" />
+    <child link="rear_left_servo_link" />
+  </joint>
+  <joint name="rear_right_steer_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="rear_right_servo_link" />
+    <child link="rear_right_steer_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="3" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="rear_left_steer_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="rear_left_servo_link" />
+    <child link="rear_left_steer_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="3" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.01 -0.1865" rpy="0 0 0" />
+    <parent link="rear_right_steer_link" />
+    <child link="rear_right_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="20" velocity="20" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <origin xyz="0 0.01 -0.1865" rpy="0 0 0" />
+    <parent link="rear_left_steer_link" />
+    <child link="rear_left_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="20" velocity="20" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="middle_right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.01 -0.1865" rpy="0 0 0" />
+    <parent link="middle_right_steer_link" />
+    <child link="middle_right_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="20" velocity="20" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="middle_left_wheel_joint" type="continuous">
+    <origin xyz="0 0.01 -0.1865" rpy="0 0 0" />
+    <parent link="middle_left_steer_link" />
+    <child link="middle_left_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="20" velocity="20" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.01 -0.1865" rpy="0 0 0" />
+    <parent link="front_right_steer_link" />
+    <child link="front_right_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="20" velocity="20" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <origin xyz="0 0.01 -0.1865" rpy="0 0 0" />
+    <parent link="front_left_steer_link" />
+    <child link="front_left_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="20" velocity="20" />
+    <dynamics damping="0.1" friction="0.0" />
+  </joint>
+</robot>

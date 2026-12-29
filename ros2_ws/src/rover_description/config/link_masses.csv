@@ -1,0 +1,27 @@
+link,mass_kg,com_x_m,com_y_m,com_z_m,materials
+base_link,7.6361,-0.0085,-0.0021,0.0033,Al6063T5=5.247kg; Al5052H32=0.967kg; BearingSteel=0.916kg; Steel=0.506kg
+right_rocker_link,1.1074,0.0491,-0.0277,-0.1171,Al5052H32=0.594kg; Al6063T5=0.355kg; BearingSteel=0.128kg; Steel=0.028kg; Al6061=0.002kg
+left_rocker_link,1.1074,0.0491,0.0277,-0.1171,Al5052H32=0.594kg; Al6063T5=0.355kg; BearingSteel=0.128kg; Steel=0.028kg; Al6061=0.002kg
+front_right_servo_link,0.9598,0.0495,-0.0061,0.0189,Al5052H32=0.502kg; ServoAssumed=0.300kg; BearingSteel=0.061kg; PETG=0.056kg; Al6061=0.040kg; Steel=0.002kg
+front_left_servo_link,0.9598,0.0495,0.0061,0.0189,Al5052H32=0.502kg; ServoAssumed=0.300kg; BearingSteel=0.061kg; PETG=0.056kg; Al6061=0.040kg; Steel=0.002kg
+front_right_steer_link,1.7774,0.0,0.0843,-0.1162,DCMotor=0.790kg; Al5052H32=0.469kg; Steel=0.322kg; BearingSteel=0.135kg; Al6061=0.031kg; PETG=0.031kg
+front_left_steer_link,1.7774,0.0,-0.0843,-0.1162,DCMotor=0.790kg; Al5052H32=0.469kg; Steel=0.322kg; BearingSteel=0.135kg; Al6061=0.031kg; PETG=0.031kg
+diff_bar_link,0.6135,-0.0,-0.0,0.0078,Al6061=0.322kg; Steel=0.292kg
+diff_rod_right_link,0.1687,0.0,0.0,0.0,Steel=0.169kg
+diff_rod_left_link,0.1687,0.0,-0.0,0.0,Steel=0.169kg
+right_bogie_link,0.7784,0.0015,0.002,-0.072,Al5052H32=0.446kg; Al6063T5=0.198kg; BearingSteel=0.128kg; Steel=0.006kg
+left_bogie_link,0.7784,0.0015,-0.002,-0.072,Al5052H32=0.446kg; Al6063T5=0.198kg; BearingSteel=0.128kg; Steel=0.006kg
+middle_right_servo_link,0.9304,0.0511,-0.0063,0.02,Al5052H32=0.502kg; ServoAssumed=0.300kg; PETG=0.056kg; Al6061=0.040kg; BearingSteel=0.031kg; Steel=0.002kg
+middle_left_servo_link,0.9304,0.0511,0.0063,0.02,Al5052H32=0.502kg; ServoAssumed=0.300kg; PETG=0.056kg; Al6061=0.040kg; BearingSteel=0.031kg; Steel=0.002kg
+middle_right_steer_link,1.7774,0.0,0.0843,-0.1162,DCMotor=0.790kg; Al5052H32=0.469kg; Steel=0.322kg; BearingSteel=0.135kg; Al6061=0.031kg; PETG=0.031kg
+middle_left_steer_link,1.7774,0.0,-0.0843,-0.1162,DCMotor=0.790kg; Al5052H32=0.469kg; Steel=0.322kg; BearingSteel=0.135kg; Al6061=0.031kg; PETG=0.031kg
+rear_right_servo_link,0.9598,0.0495,-0.0061,0.0189,Al5052H32=0.502kg; ServoAssumed=0.300kg; BearingSteel=0.061kg; PETG=0.056kg; Al6061=0.040kg; Steel=0.002kg
+rear_left_servo_link,0.9598,0.0495,0.0061,0.0189,Al5052H32=0.502kg; ServoAssumed=0.300kg; BearingSteel=0.061kg; PETG=0.056kg; Al6061=0.040kg; Steel=0.002kg
+rear_right_steer_link,1.7774,0.0,0.0843,-0.1162,DCMotor=0.790kg; Al5052H32=0.469kg; Steel=0.322kg; BearingSteel=0.135kg; Al6061=0.031kg; PETG=0.031kg
+rear_left_steer_link,1.7774,0.0,-0.0843,-0.1162,DCMotor=0.790kg; Al5052H32=0.469kg; Steel=0.322kg; BearingSteel=0.135kg; Al6061=0.031kg; PETG=0.031kg
+rear_right_wheel_link,1.0912,-0.0,0.0,-0.0,TPU95A=1.091kg
+rear_left_wheel_link,1.0912,-0.0,0.0,-0.0,TPU95A=1.091kg
+middle_right_wheel_link,1.0912,-0.0,-0.0,-0.0,TPU95A=1.091kg
+middle_left_wheel_link,1.0912,-0.0,0.0,-0.0,TPU95A=1.091kg
+front_right_wheel_link,1.0912,-0.0,-0.0,-0.0,TPU95A=1.091kg
+front_left_wheel_link,1.0912,-0.0,0.0,-0.0,TPU95A=1.091kg

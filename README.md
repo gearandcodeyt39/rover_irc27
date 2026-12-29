@@ -9,9 +9,3 @@
 - ros2_ws/src/ : ROS 2 packages
 - docs/ : notes
 
-## Build
-```
-cd ros2_ws
-colcon build
-source install/setup.bash
-```

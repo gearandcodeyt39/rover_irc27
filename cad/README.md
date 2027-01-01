@@ -22,9 +22,6 @@
 
 <p align="center"><em>Fig. 2: Chassis extrusion frame</em></p>
 
-<p align="center"><img src="images/chassis-wireframe.jpg" alt="Wireframe layout of the chassis members"></p>
-
-<p align="center"><em>Fig. 3: Wireframe layout of the chassis members</em></p>
 
 - Two 5 mm 5052-H32 aluminium plates on each side hold two F6001ZZ flanged bearings.
 - A 12 mm steel shaft on each side carries the rocker arm.
@@ -80,9 +77,8 @@
 
 <p align="center"><img src="images/motor-drive-top.jpg" alt="Motor drive module"></p>
 
-<p align="center"><img src="images/motor-drive-angled.jpg" alt="Motor drive module, angled view"></p>
 
-<p align="center"><em>Fig. 7: Motor drive module, angled view</em></p>
+<p align="center"><em>Fig. 7: Motor drive module, top view</em></p>
 
 ## Wheel
 
